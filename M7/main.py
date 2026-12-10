@@ -2,10 +2,11 @@ import argparse
 from dataclasses import asdict
 from pathlib import Path
 import json
+import numpy as np
 from config import CFG
 from experiments import equilibrium_experiment, quasistatic_experiment, sudden_compression_experiment
 from analysis import save_history, save_records, summarize_sudden
-from plotting import plot_history, plot_quasistatic, plot_speed_distribution
+from plotting import plot_history, plot_quasistatic, plot_speed_distribution, plot_wave
 
 def main():
     parser = argparse.ArgumentParser()
@@ -24,6 +25,15 @@ def main():
         from physics import temperature
         plot_speed_distribution(speeds,temperature(sim.vel,sim.masses,CFG.k_B),
                                 CFG.particle_mass,CFG.k_B,out/"equilibrium"/"maxwell.png")
+        h = sim.history[1:]
+        tail = h[len(h)//2:]
+        pw = float(np.mean([r['pressure_wall'] for r in tail]))
+        pi = float(np.mean([r['pressure_ideal'] for r in tail]))
+        report = dict(pressure_measured=pw, pressure_theory=pi,
+                      relative_error_percent=100*abs(pw/pi-1),
+                      energy_relative_drift=(sim.history[-1]['kinetic_energy']/sim.history[0]['kinetic_energy']-1))
+        (out/'equilibrium'/'summary.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+        print(report)
         print("Равновесие: T =",temperature(sim.vel,sim.masses,CFG.k_B),
               "P_ideal =",sim.history[-1]["pressure_ideal"])
 
@@ -39,6 +49,10 @@ def main():
         sim, initial=sudden_compression_experiment(CFG)
         save_history(sim.history,out/"sudden"/"history.csv")
         plot_history(sim.history,out/"sudden"/"timeseries.png","Резкое сжатие")
+        plot_wave(sim,out/'sudden'/'wave.png')
+        np.savez(out/'sudden'/'wave.npz', time=[w[0] for w in sim.wave],
+                 density=[w[1] for w in sim.wave], vx=[w[2] for w in sim.wave],
+                 piston=[w[3] for w in sim.wave], edges=sim.wave_edges)
         summary=summarize_sudden(initial,sim,CFG)
         (out/"sudden"/"summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
         print("Резкое сжатие:",json.dumps(summary,indent=2,ensure_ascii=False))

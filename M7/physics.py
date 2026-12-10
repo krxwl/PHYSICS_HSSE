@@ -1,12 +1,10 @@
 import numpy as np
 
 def temperature(velocities, masses, k_B=1.0):
-    """Температура по поступательной энергии относительно центра масс (2D)."""
-    v_cm = np.average(velocities, axis=0, weights=masses)
-    dv = velocities - v_cm
-    kinetic = 0.5 * np.sum(masses[:, None] * dv**2)
-    dof = 2 * len(masses) - 2
-    return 2.0 * kinetic / (dof * k_B)
+    """Кинетическая температура 2D в системе сосуда; в равновесии U=Nk_BT.
+    Во время волны включает энергию направленного движения, не локальная T.
+    """
+    return kinetic_energy(velocities, masses)/(len(masses)*k_B)
 
 def kinetic_energy(velocities, masses):
     return float(0.5 * np.sum(masses[:, None] * velocities**2))

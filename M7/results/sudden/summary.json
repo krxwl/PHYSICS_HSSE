@@ -1,9 +1,33 @@
 {
-  "area_initial": 79.99799999999954,
-  "temperature_initial": 0.9970370476029145,
-  "area_final_mean": 0.24000999999999995,
-  "temperature_final_mean": 0.37852729872272345,
-  "temperature_adiabatic_reversible_prediction": 332.32352707861133,
-  "sound_speed_initial_theory": 1.412116884399386,
-  "gamma_2d": 2.0
+  "area_initial": 100.0,
+  "temperature_initial": 0.9999999999999999,
+  "area_final_mean": 73.12704091376317,
+  "temperature_final_mean": 1.5903507314895304,
+  "area_final_theory": 72.72727272727273,
+  "temperature_final_theory": 1.6000000000000003,
+  "area_error_percent": 0.5496812564243392,
+  "temperature_error_percent": 0.6030792819043618,
+  "pressure_wall_final_mean": 22.058067525676098,
+  "piston_velocity_rms": 0.1307186603103814,
+  "area_std": 1.846700500959557,
+  "sound_speed_initial_theory": 1.414213562373095,
+  "gamma_2d": 2.0,
+  "wave_probe_x": [
+    2.5,
+    3.5,
+    4.5
+  ],
+  "wave_arrival_time": [
+    0.6400000000007822,
+    1.2400000000015154,
+    1.8800000000022976
+  ],
+  "wave_min_velocity": [
+    -0.25874403259344836,
+    -0.3301223324490277,
+    -0.3375482514457472
+  ],
+  "sound_speed_measured": null,
+  "wave_fit_r2": 0.9996532593619972,
+  "wave_reason": "\u0424\u0440\u043e\u043d\u0442 \u043d\u0435 \u0432\u044b\u0434\u0435\u043b\u0435\u043d \u043d\u0430\u0434\u0435\u0436\u043d\u043e"
 }

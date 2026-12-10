@@ -12,11 +12,11 @@
   "sample_every": 100,
   "collision_iterations": 3,
   "piston_mass": 100.0,
-  "external_pressure_initial": 0.1,
-  "external_pressure_final": 0.22,
+  "external_pressure_initial": 10.0,
+  "external_pressure_final": 22.0,
   "piston_damping": 0.0,
-  "quasistatic_stages": 6,
+  "quasistatic_stages": 21,
   "quasistatic_stage_steps": 12000,
-  "sudden_steps": 50000,
+  "sudden_steps": 100000,
   "output_dir": "results"
 }

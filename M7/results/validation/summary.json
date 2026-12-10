@@ -1,0 +1,46 @@
+{
+  "relaxation": {
+    "initial_speed_std": 4.449765018632713e-16,
+    "final_speed_std": 0.6535198478012874,
+    "maxwell_speed_std": 0.6551363775620336,
+    "temperature_final": 1.0000000000000002,
+    "pressure_mean": 10.220126096683956
+  },
+  "half_step": {
+    "area_initial": 100.0,
+    "temperature_initial": 1.0,
+    "area_final_mean": 73.55752237696926,
+    "temperature_final_mean": 1.5810232275125968,
+    "area_final_theory": 72.72727272727273,
+    "temperature_final_theory": 1.6000000000000003,
+    "area_error_percent": 1.141593268332719,
+    "temperature_error_percent": 1.1860482804627148,
+    "pressure_wall_final_mean": 22.002337048044264,
+    "piston_velocity_rms": 0.11927113599352138,
+    "area_std": 1.3822397267968243,
+    "sound_speed_initial_theory": 1.4142135623730951,
+    "gamma_2d": 2.0,
+    "wave_probe_x": [
+      2.5,
+      3.5,
+      4.5
+    ],
+    "wave_arrival_time": [
+      4.5599999999933445,
+      3.959999999990771,
+      3.59999999999161
+    ],
+    "wave_min_velocity": [
+      -0.3665451136356675,
+      -0.36154357632343387,
+      -0.4726981001905019
+    ],
+    "sound_speed_measured": 2.0833333333295667,
+    "wave_fit_r2": 0.9795918367341975,
+    "sound_speed_difference_percent": 47.31391274693104,
+    "fixed_pressure_measured": 10.077402512628645,
+    "max_energy_balance_error": 2.603428583825007e-11,
+    "min_final_pair_distance": 0.024634947220463277,
+    "dt": 0.001
+  }
+}

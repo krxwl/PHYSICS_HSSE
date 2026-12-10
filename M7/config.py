@@ -21,14 +21,14 @@ class Config:
 
     # Поршень
     piston_mass: float = 100.0
-    external_pressure_initial: float = 0.10
-    external_pressure_final: float = 0.22
+    external_pressure_initial: float = 10.0
+    external_pressure_final: float = 22.0
     piston_damping: float = 0.0
 
     # Эксперименты.
-    quasistatic_stages: int = 6
+    quasistatic_stages: int = 21
     quasistatic_stage_steps: int = 12000
-    sudden_steps: int = 50000
+    sudden_steps: int = 100000
     output_dir: Path = Path("results")
 
     @property

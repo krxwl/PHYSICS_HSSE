@@ -1,0 +1,9 @@
+{
+  "area_initial": 79.99799999999954,
+  "temperature_initial": 0.9970370476029145,
+  "area_final_mean": 0.24000999999999995,
+  "temperature_final_mean": 0.37852729872272345,
+  "temperature_adiabatic_reversible_prediction": 332.32352707861133,
+  "sound_speed_initial_theory": 1.412116884399386,
+  "gamma_2d": 2.0
+}
